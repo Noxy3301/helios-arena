@@ -4,3 +4,4 @@ results/
 .build-logs/
 docs/superpowers/
 .note/
+.install/

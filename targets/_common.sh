@@ -26,6 +26,11 @@ wait_for_port() {
   log "  $host:$port NOT UP after ${timeout}s"; return 1
 }
 
+# apt_missing PKG... — print the packages that are not installed yet.
+apt_missing() {
+  local p; for p in "$@"; do dpkg -s "$p" > /dev/null 2>&1 || echo "$p"; done
+}
+
 # write_pid PIDFILE PID — record a launched process so down.sh can stop it.
 write_pid() { echo "$2" > "$1"; }
 
