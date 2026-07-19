@@ -11,3 +11,6 @@
 [submodule "third_party/tidb"]
 	path = third_party/tidb
 	url = https://github.com/pingcap/tidb.git
+[submodule "third_party/tsurugi"]
+	path = third_party/tsurugi
+	url = https://github.com/project-tsurugi/tsurugidb.git
