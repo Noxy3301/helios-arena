@@ -9,6 +9,10 @@ source "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/env.sh"
 
 fetch_dist
 log "building + installing tsurugi $VERSION (compiles locally — takes a while)"
+# Upstream's apt-install.sh provides openjdk-17; prefer it over any newer PATH java —
+# the archive's bundled Gradle cannot parse class files newer than Java 21.
+J17=/usr/lib/jvm/java-17-openjdk-amd64
+[ -d "$J17" ] && export JAVA_HOME="$J17" PATH="$J17/bin:$PATH"
 (cd "$DIST_SRC" && ./install.sh --prefix="$INSTALL_ROOT" --symbolic)
 
 # BenchBase/JDBC connect over TCP, but upstream ships stream_endpoint disabled.

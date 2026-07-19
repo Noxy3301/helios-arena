@@ -17,5 +17,7 @@ fi
 log "starting tsurugidb (:$PORT)"
 # Redirect: the daemon inherits these fds — without this, invoking up.sh over ssh
 # hangs forever (ssh waits for the daemon to release the pipe).
-"$TGCTL" start >> "$RUN_DIR/tsurugi.log" 2>&1
-wait_for_port "$HOST" "$PORT" 60 || { log "startup failed — try '$TGCTL status' and $TSURUGI_HOME/var/log"; exit 1; }
+# `|| true`: tgctl start exits nonzero when boot confirmation exceeds its 10s limit,
+# which is normal on a datastore with data (log recovery); our port wait decides.
+"$TGCTL" start >> "$RUN_DIR/tsurugi.log" 2>&1 || true
+wait_for_port "$HOST" "$PORT" 180 || { log "startup failed — try '$TGCTL status' and $TSURUGI_HOME/var/log"; exit 1; }
