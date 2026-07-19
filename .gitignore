@@ -1,0 +1,6 @@
+.run/
+results/
+.codex
+.build-logs/
+docs/superpowers/
+.note/
