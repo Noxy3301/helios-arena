@@ -1,6 +1,7 @@
 [submodule "third_party/benchbase"]
 	path = third_party/benchbase
 	url = https://github.com/Noxy3301/benchbase.git
+	branch = research/helios
 [submodule "third_party/helios"]
 	path = third_party/helios
 	url = https://github.com/Noxy3301/helios.git
